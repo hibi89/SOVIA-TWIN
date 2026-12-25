@@ -85,3 +85,9 @@ Preserve F01–F14. Probe changed source, missing fork, late reply, policy drift
 Use a pinned [Quality Engine](https://github.com/hibi89/IL-LABS-Quality-Engine/tree/1fe661d13bad958cc5a2d41b6db4788e0ecdbf70) as an offline planner. No runtime dependency. The ordinary regression suite runs without QE. Keep policy 7 as the engine default. The [W07 study](https://github.com/hibi89/IL-LABS-Quality-Engine/blob/1fe661d13bad958cc5a2d41b6db4788e0ecdbf70/docs/QE-W07.md) does not establish a general advantage for M.
 
 Compare BASE pairwise with M under eight exploration calls per arm plus up to four confirmation calls. BASE here is distinct from policy 7. Audit each plan before use. Record rejected plans, actual calls, rows, coverage changes and replay evidence. A causal replay changes one variable from a fixed starting state. Never count coverage as detected defects. Missing engine, invalid plan or missing oracle leaves extra validation unverified.
+
+## Optional experiment after the fixed suite
+
+Keep F01–F14 and both audited QE plans intact. Only if independent historical fixes exist, rank a separate pool of extra refund probes by checkout shipping status, distance from the free-shipping boundary and return fraction. Freeze these fields before executing either copy. Candidate output and expected refunds stay outside the model.
+
+Use identical additional execution budgets for original QE order, boundary-first order and learned order on the same pool. Hold out entire shops and fault families. Count distinct confirmed regressions, time to first finding and missed defects against an exhaustive reference on small pools. Without a reliable advantage retain the original order. The model cannot approve a patch, change the oracle, issue a refund or bypass cleanup.
