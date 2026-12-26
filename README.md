@@ -4,11 +4,11 @@
 
 Fork a stable checkout into two isolated shops. Compare a partial refund of ₩17,000 with the expected ₩20,000.
 
-**Verification plan.** Keep F01–F14. QE explores extra cases. ML may order additional probes only after independent fixes exist.
+**Verification plan.** Keep F01–F14. QE explores extra cases. Use a fixed boundary-first order for additional probes.
 
 **Evidence still needed.** Verify the event window before coding. Prove isolation, connector provenance, restart and cleanup on the intended platform.
 
-[Design](docs/BLUEPRINT.md) · [Portfolio](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [ML protocol](https://github.com/hibi89/IL-LABS-SOVIA/blob/main/docs/ML-ANALYSIS.md)
+[Design](docs/BLUEPRINT.md) · [Portfolio](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [Engine scope](https://github.com/hibi89/IL-LABS-SOVIA/blob/main/docs/ENGINE-SCOPE.md)
 
 **While You Were Sleeping** · IL LABS · Fly.io Hack-mas
 
