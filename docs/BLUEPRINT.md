@@ -78,13 +78,10 @@ On mobile, keep the shared input visible and stack the results. A new request cl
 
 Confirm official opening and partner constraints. Prove one real connector read and two accessible forked services first. Build the refund fixture and policy verifier next. Add constrained patch generation, restart handling and the review interaction. Finish with the live paired demo, evidence scrub and resource cleanup. Record the first implementation commit separately from design history.
 
-## Quality Engine V2 · optional verification
+## Local verification
+
+The in-house ML engine and IL LABS Quality Engine (QE) are excluded from development, verification and delivery. Keep project-specific tests and required competition technology.
 
 Preserve F01–F14. Probe changed source, missing fork, late reply, policy drift, stale input, lost connector access, duplicate comparison and interrupted review. Use feasible cases and exercise temporal races separately. An incomplete or stale pair must never enable acceptance. Planning only until the event opens.
 
-Use a pinned [Quality Engine](https://github.com/hibi89/IL-LABS-Quality-Engine/tree/1fe661d13bad958cc5a2d41b6db4788e0ecdbf70) as an offline planner. No runtime dependency. The ordinary regression suite runs without QE. Keep policy 7 as the engine default. The [W07 study](https://github.com/hibi89/IL-LABS-Quality-Engine/blob/1fe661d13bad958cc5a2d41b6db4788e0ecdbf70/docs/QE-W07.md) does not establish a general advantage for M.
-
-Compare BASE pairwise with M under eight exploration calls per arm plus up to four confirmation calls. BASE here is distinct from policy 7. Audit each plan before use. Record rejected plans, actual calls, rows, coverage changes and replay evidence. A causal replay changes one variable from a fixed starting state. Never count coverage as detected defects. Missing engine, invalid plan or missing oracle leaves extra validation unverified.
-
-## Additional probes
-Run F01–F14 and both audited QE plans first. Check the free-shipping boundary immediately below, at and above the threshold in fixed order. Report additional findings separately. Preserve the refund oracle and cleanup.
+Run F01–F14 first. Check the free-shipping boundary immediately below, at and above the threshold. Replay from the same starting state, change one condition and compare each refund with the independent expected amount. Record extra findings separately and verify cleanup.

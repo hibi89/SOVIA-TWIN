@@ -4,7 +4,7 @@
 
 Fork a stable checkout into two isolated shops. Compare a partial refund of ₩17,000 with the expected ₩20,000.
 
-**Verification plan.** Keep F01–F14. QE explores extra cases. Use a fixed boundary-first order for additional probes.
+**Verification plan.** Keep F01–F14. The in-house ML engine and IL LABS Quality Engine (QE) are excluded from development, verification and delivery. Keep project-specific tests and required competition technology. Use a fixed boundary-first order for additional probes.
 
 **Evidence still needed.** Verify the event window before coding. Prove isolation, connector provenance, restart and cleanup on the intended platform.
 
