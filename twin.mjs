@@ -18,6 +18,7 @@ export function quote(shop,id,n,prior=0){
  const {units,price,shipping}=orders[id]
  requireOK(Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(prior)&&prior>=0&&n<=units-prior,'Invalid quantity')
  const remaining=(units-prior-n)*price
+ if(shop.delivery==='refund-delivery')return n*price+shipping
  return n*price-(shop.delivery==='reprice'&&!shipping&&remaining<50000?3000:0)
 }
 export function verify(shop,calc=quote){
@@ -44,6 +45,7 @@ export function openTwin({file,read=source,clock=Date.now,access=()=>true,calc=q
   return JSON.parse(row.data)
  }
  function end(r,status){
+  r.closedAt=clock()
   delete r.copies
   delete r.ticket
   return save({...r,status,cleaned:true})
@@ -115,7 +117,17 @@ export function openTwin({file,read=source,clock=Date.now,access=()=>true,calc=q
  function run({action,id,order,n,prior,ticket,report,sequence}){
   sweep()
   switch(action){
-   case 'start':return resume(checkpoint(report).id)
+      case 'start':return resume(checkpoint(report).id)
+   case 'recover':{
+    const r=get(id)
+    if(r.status==='checkpoint')return resume(id)
+    live(r)
+    return r
+   }
+   case 'log':return db.prepare('SELECT data FROM runs ORDER BY rowid DESC LIMIT 30').all().map(({data})=>{
+    const {id,status,started,closedAt,result}=JSON.parse(data)
+    return {id,status,started,closedAt,result}
+   })
    case 'compare':return compare(id,order,n,prior,sequence)
    case 'keep':case 'discard':return decide(id,ticket,action)
    case 'status':return get(id)

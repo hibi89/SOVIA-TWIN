@@ -1,58 +1,39 @@
-# SOVIA TWIN · Where did ₩3,000 go?
+# TWIN · While you slept
 
-A solo shop owner sees a short refund. Compare two versions of the same order and see exactly which delivery charge changed. This branch is a local rehearsal using synthetic orders.
+**A customer returned a ₩20,000 item. Why did the store offer only ₩17,000?**
 
-## Run locally
+TWIN is a personal refund investigator for a solo shop owner. It reads one synthetic report through a Fly Sprites connector, reproduces it, searches a small set of shipping rules and tests a change on copies of the checkout. The owner can try the same return in both versions before deciding whether to keep the proposal. It cannot pay, deploy, merge or contact anyone.
 
-Use Node.js 24. No packages or credentials required. From the repository root run `node --test`, then `node server.mjs`. Open http://127.0.0.1:18783/ and switch between A, B and C. Try returning two items on A. B already paid shipping. C leaves exactly ₩50,000 after one return.
+## Try the morning review
 
-## Direct tool use
+Use Node.js 24.22+ or 26. No package install or API key needed for replay.
 
-PowerShell example using the same logic as the browser. Each call takes one JSON object on stdin. Errors return JSON and exit 1.
+~~~sh
+node --test
+node server.mjs
+~~~
 
-```powershell
-$r = '{"action":"start","report":"refund-A-1"}' | node cli.mjs | ConvertFrom-Json
-$pair = @{action="compare";id=$r.id;order="A";n=1;sequence=1} | ConvertTo-Json -Compress | node cli.mjs | ConvertFrom-Json
-$pair.result
-@{action="discard";id=$r.id} | ConvertTo-Json -Compress | node cli.mjs
-```
+Open http://127.0.0.1:18784/ and select **Order A**. Try two units. Switch to **Order B** to see why always refunding delivery would introduce another error. With **Order C**, return one, then two to cross the free-delivery threshold. Drag the case selector to replay previous partial returns. **View investigation** opens the decision trail. **Save proposal** records a review locally. A reload resumes the current review for up to 15 minutes.
 
-Compare accepts an optional prior count and an increasing sequence. Read status with action status and id. Only keep a result after review using action keep, id and the latest ticket. Keep logs a local decision only. Never sends a refund or edits a store. Runs expire after 15 minutes. The server sweeps periodically and the CLI checks on invocation. Local SQLite records remain in .twin. Use one writer at a time.
+Run `node smoke.mjs` in another terminal to exercise all 37 inputs and decision recovery against the local server. It writes synthetic history. Run `node server.mjs --studio` for an independent, in-memory instance on port 18785.
 
-## Evidence and limits
+## What actually ran
 
-14 Node tests exercise the local equivalents of [F01–F14](docs/EVALUATION.md), including an extra below-threshold case. The narrow rule proposes one known configuration change after reproducing the shortfall. Six independent expected amounts check the proposal. The source digest covers shop.json only. The two settings run in one process. Restart testing reopens a SQLite checkpoint through the library. Access loss and missing results are injected locally. No model calls.
+[Hack-mas](https://fly.io/hackmas/) · [Pinned shop and synthetic report](https://github.com/hibi89/SOVIA-TWIN/tree/d569b1b04504c273779d006591bc6b0d1a59521a) · [Paired observations](receipt.json) · [Reproduction guide](docs/RUN.md)
 
-Next milestone for [Hack-mas](https://fly.io/hackmas/) is a personal agent on a Sprite using a real connector. Verify read-only intake, pinned source, isolated previews, restart, access revocation, cleanup and costs on platform before claiming live results.
+| Rule | Wrong refunds / 37 | Where measured |
+| --- | ---: | --- |
+| Reprice shipping after a return | 26 | Original Sprite fork |
+| Refund the original delivery charge as well | 10 | Agent counterexample search |
+| Keep delivery fixed at checkout | 0 | Proposal Sprite fork |
 
-## Original scope · 2026-12-25
+The counts cover every valid (prior returns, new returns) combination for three synthetic orders. They do not estimate real-world failure rates. The two fork runs used checkpoints v1 and v2 and produced identical amounts. The stored receipt is from v1. No live customer data or model inference.
 
-Fork a stable checkout into two isolated shops. Compare a partial refund of ₩17,000 with the expected ₩20,000.
+## Architecture
 
-**Verification plan.** Keep F01–F14. The in-house ML engine and IL LABS Quality Engine (QE) are excluded from development, verification and delivery. Keep project-specific tests and required competition technology. Use a fixed boundary-first order for additional probes.
+1. **Agent on a Sprite** — [agent.mjs](agent.mjs) reads a public branch through a prefix-scoped Custom API connector. It rejects unknown reports, changed revisions and failures to reproduce. A deterministic search evaluates three hypotheses. Only a unique, policy-compatible solution advances.
+2. **Experiment controller** — [night-shift.mjs](night-shift.mjs) runs on a trusted workstation. The Fly CLI handles checkpoints and temporary forks. The forks have no connector grant. Each writes its own delivery configuration and measures all 37 cases. No management credentials are sent to the agent.
+3. **Verification** — [evidence.mjs](evidence.mjs) checks lineage, both result sets and a separate expected-amount calculation. [twin.mjs](twin.mjs) adds six fixed probes, request sequencing, expiring decisions and a SQLite journal.
+4. **Morning review** — [server.mjs](server.mjs) checks the stored evidence at startup. Each interaction compares a new calculation with a captured pair. In Sprite mode intake, recovery and save also check the live source through the connector. Offline mode is explicitly labeled. The interactive page does not run new forks on every click.
 
-**Evidence still needed.** Verify the event window before coding. Prove isolation, connector provenance, restart and cleanup on the intended platform.
-
-[Design](docs/BLUEPRINT.md) · [Portfolio](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [Engine scope](https://github.com/hibi89/IL-LABS-SOVIA/blob/main/docs/ENGINE-SCOPE.md)
-
-**While You Were Sleeping** · IL LABS · Fly.io Hack-mas
-
-> A shop owner wakes up to a proposed fix. Can they try it before they trust it?
-
-TWIN is a proposed personal agent for a solo merchant. It reads a reported problem, reproduces it on an isolated copy, prepares a candidate fix, and gives the owner two working previews. One action runs the same example on both versions.
-
-**Pre-event design only · 25 December 2026.** This repository contains planning documents. No software, generated application assets or results are included. The event build is planned to start after the [Hack-mas opening](https://fly.io/hackmas/). Implementation history will be kept separate from planning.
-
-[Technical blueprint](docs/BLUEPRINT.md) · [Acceptance tests and demo](docs/EVALUATION.md) · [한국어 설계 요약](docs/KO.md)
-
-## A morning decision
-
-An illustrative shop promises to preserve the delivery fee fixed at checkout. A customer returns a ₩20,000 item from a ₩60,000 order. A buggy calculator may deduct ₩3,000 when the remaining basket drops below ₩50,000. Should the customer receive ₩17,000 or ₩20,000?
-
-Those numbers define a synthetic fixture. The demo must compute both results from the running versions. The owner can change the return quantity, check a second order and reject the proposal. No real refund, deployment or merge is involved.
-
-## Why Fly.io
-
-The proposed agent runs on a persistent Sprite. A GitHub Connector reads the demo issue and revision. Checkpoint forks hold the original and candidate environments. Private service URLs let the agent run both tests without exposing the preview services directly. [Sprites reference](https://fly.io/sprites/)
-
-The public deliverable will be a standalone event build with a short demo and setup instructions. No private business records or proprietary platform runtime are required.
+This is a bounded rule-search agent for one checkout. No general-purpose code agent, overnight scheduler or external write access. The in-house ML and QE engines are excluded. [Original design](docs/BLUEPRINT.md) and [acceptance plan](docs/EVALUATION.md) describe the initial intent. The run guide records delivered scope and deviations.

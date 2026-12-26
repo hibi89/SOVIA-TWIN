@@ -1,0 +1,590 @@
+{
+  "original": {
+    "revision": "d569b1b04504c273779d006591bc6b0d1a59521a",
+    "action": "original",
+    "variant": {
+      "delivery": "reprice"
+    },
+    "rows": [
+      {
+        "order": "A",
+        "prior": 0,
+        "n": 1,
+        "actual": 17000,
+        "expected": 20000
+      },
+      {
+        "order": "A",
+        "prior": 0,
+        "n": 2,
+        "actual": 37000,
+        "expected": 40000
+      },
+      {
+        "order": "A",
+        "prior": 0,
+        "n": 3,
+        "actual": 57000,
+        "expected": 60000
+      },
+      {
+        "order": "A",
+        "prior": 1,
+        "n": 1,
+        "actual": 17000,
+        "expected": 20000
+      },
+      {
+        "order": "A",
+        "prior": 1,
+        "n": 2,
+        "actual": 37000,
+        "expected": 40000
+      },
+      {
+        "order": "A",
+        "prior": 2,
+        "n": 1,
+        "actual": 17000,
+        "expected": 20000
+      },
+      {
+        "order": "B",
+        "prior": 0,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "B",
+        "prior": 0,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "B",
+        "prior": 0,
+        "n": 3,
+        "actual": 30000,
+        "expected": 30000
+      },
+      {
+        "order": "B",
+        "prior": 0,
+        "n": 4,
+        "actual": 40000,
+        "expected": 40000
+      },
+      {
+        "order": "B",
+        "prior": 1,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "B",
+        "prior": 1,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "B",
+        "prior": 1,
+        "n": 3,
+        "actual": 30000,
+        "expected": 30000
+      },
+      {
+        "order": "B",
+        "prior": 2,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "B",
+        "prior": 2,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "B",
+        "prior": 3,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 2,
+        "actual": 17000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 3,
+        "actual": 27000,
+        "expected": 30000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 4,
+        "actual": 37000,
+        "expected": 40000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 5,
+        "actual": 47000,
+        "expected": 50000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 6,
+        "actual": 57000,
+        "expected": 60000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 1,
+        "actual": 7000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 2,
+        "actual": 17000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 3,
+        "actual": 27000,
+        "expected": 30000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 4,
+        "actual": 37000,
+        "expected": 40000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 5,
+        "actual": 47000,
+        "expected": 50000
+      },
+      {
+        "order": "C",
+        "prior": 2,
+        "n": 1,
+        "actual": 7000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 2,
+        "n": 2,
+        "actual": 17000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 2,
+        "n": 3,
+        "actual": 27000,
+        "expected": 30000
+      },
+      {
+        "order": "C",
+        "prior": 2,
+        "n": 4,
+        "actual": 37000,
+        "expected": 40000
+      },
+      {
+        "order": "C",
+        "prior": 3,
+        "n": 1,
+        "actual": 7000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 3,
+        "n": 2,
+        "actual": 17000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 3,
+        "n": 3,
+        "actual": 27000,
+        "expected": 30000
+      },
+      {
+        "order": "C",
+        "prior": 4,
+        "n": 1,
+        "actual": 7000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 4,
+        "n": 2,
+        "actual": 17000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 5,
+        "n": 1,
+        "actual": 7000,
+        "expected": 10000
+      }
+    ]
+  },
+  "proposal": {
+    "revision": "d569b1b04504c273779d006591bc6b0d1a59521a",
+    "action": "proposal",
+    "variant": {
+      "delivery": "checkout"
+    },
+    "rows": [
+      {
+        "order": "A",
+        "prior": 0,
+        "n": 1,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "A",
+        "prior": 0,
+        "n": 2,
+        "actual": 40000,
+        "expected": 40000
+      },
+      {
+        "order": "A",
+        "prior": 0,
+        "n": 3,
+        "actual": 60000,
+        "expected": 60000
+      },
+      {
+        "order": "A",
+        "prior": 1,
+        "n": 1,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "A",
+        "prior": 1,
+        "n": 2,
+        "actual": 40000,
+        "expected": 40000
+      },
+      {
+        "order": "A",
+        "prior": 2,
+        "n": 1,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "B",
+        "prior": 0,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "B",
+        "prior": 0,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "B",
+        "prior": 0,
+        "n": 3,
+        "actual": 30000,
+        "expected": 30000
+      },
+      {
+        "order": "B",
+        "prior": 0,
+        "n": 4,
+        "actual": 40000,
+        "expected": 40000
+      },
+      {
+        "order": "B",
+        "prior": 1,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "B",
+        "prior": 1,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "B",
+        "prior": 1,
+        "n": 3,
+        "actual": 30000,
+        "expected": 30000
+      },
+      {
+        "order": "B",
+        "prior": 2,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "B",
+        "prior": 2,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "B",
+        "prior": 3,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 3,
+        "actual": 30000,
+        "expected": 30000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 4,
+        "actual": 40000,
+        "expected": 40000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 5,
+        "actual": 50000,
+        "expected": 50000
+      },
+      {
+        "order": "C",
+        "prior": 0,
+        "n": 6,
+        "actual": 60000,
+        "expected": 60000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 3,
+        "actual": 30000,
+        "expected": 30000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 4,
+        "actual": 40000,
+        "expected": 40000
+      },
+      {
+        "order": "C",
+        "prior": 1,
+        "n": 5,
+        "actual": 50000,
+        "expected": 50000
+      },
+      {
+        "order": "C",
+        "prior": 2,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 2,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 2,
+        "n": 3,
+        "actual": 30000,
+        "expected": 30000
+      },
+      {
+        "order": "C",
+        "prior": 2,
+        "n": 4,
+        "actual": 40000,
+        "expected": 40000
+      },
+      {
+        "order": "C",
+        "prior": 3,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 3,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 3,
+        "n": 3,
+        "actual": 30000,
+        "expected": 30000
+      },
+      {
+        "order": "C",
+        "prior": 4,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      },
+      {
+        "order": "C",
+        "prior": 4,
+        "n": 2,
+        "actual": 20000,
+        "expected": 20000
+      },
+      {
+        "order": "C",
+        "prior": 5,
+        "n": 1,
+        "actual": 10000,
+        "expected": 10000
+      }
+    ]
+  },
+  "source": {
+    "report": {
+      "order": "A",
+      "quantity": 1,
+      "received": 17000,
+      "currency": "KRW",
+      "kind": "refund"
+    },
+    "shop": {
+      "delivery": "reprice"
+    },
+    "loss": 3000,
+    "hypotheses": [
+      {
+        "delivery": "reprice",
+        "misses": 26,
+        "examples": [
+          {
+            "order": "A",
+            "prior": 0,
+            "n": 1,
+            "actual": 17000,
+            "expected": 20000
+          }
+        ]
+      },
+      {
+        "delivery": "refund-delivery",
+        "misses": 10,
+        "examples": [
+          {
+            "order": "B",
+            "prior": 0,
+            "n": 1,
+            "actual": 13000,
+            "expected": 10000
+          }
+        ]
+      },
+      {
+        "delivery": "checkout",
+        "misses": 0,
+        "examples": []
+      }
+    ],
+    "patch": {
+      "delivery": "checkout"
+    },
+    "policy": "delivery-at-checkout/v1",
+    "revision": "d569b1b04504c273779d006591bc6b0d1a59521a",
+    "observed": "2026-12-26T08:44:34.952Z"
+  }
+}
