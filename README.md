@@ -1,6 +1,31 @@
-# SOVIA TWIN
+# SOVIA TWIN · Where did ₩3,000 go?
 
-## Confirmed scope · 2026-12-25
+A solo shop owner sees a short refund. Compare two versions of the same order and see exactly which delivery charge changed. This branch is a local rehearsal using synthetic orders.
+
+## Run locally
+
+Use Node.js 24. No packages or credentials required. From the repository root run `node --test`, then `node server.mjs`. Open http://127.0.0.1:18783/ and switch between A, B and C. Try returning two items on A. B already paid shipping. C leaves exactly ₩50,000 after one return.
+
+## Direct tool use
+
+PowerShell example using the same logic as the browser. Each call takes one JSON object on stdin. Errors return JSON and exit 1.
+
+```powershell
+$r = '{"action":"start","report":"refund-A-1"}' | node cli.mjs | ConvertFrom-Json
+$pair = @{action="compare";id=$r.id;order="A";n=1;sequence=1} | ConvertTo-Json -Compress | node cli.mjs | ConvertFrom-Json
+$pair.result
+@{action="discard";id=$r.id} | ConvertTo-Json -Compress | node cli.mjs
+```
+
+Compare accepts an optional prior count and an increasing sequence. Read status with action status and id. Only keep a result after review using action keep, id and the latest ticket. Keep logs a local decision only. Never sends a refund or edits a store. Runs expire after 15 minutes. The server sweeps periodically and the CLI checks on invocation. Local SQLite records remain in .twin. Use one writer at a time.
+
+## Evidence and limits
+
+14 Node tests exercise the local equivalents of [F01–F14](docs/EVALUATION.md), including an extra below-threshold case. The narrow rule proposes one known configuration change after reproducing the shortfall. Six independent expected amounts check the proposal. The source digest covers shop.json only. The two settings run in one process. Restart testing reopens a SQLite checkpoint through the library. Access loss and missing results are injected locally. No model calls.
+
+Next milestone for [Hack-mas](https://fly.io/hackmas/) is a personal agent on a Sprite using a real connector. Verify read-only intake, pinned source, isolated previews, restart, access revocation, cleanup and costs on platform before claiming live results.
+
+## Original scope · 2026-12-25
 
 Fork a stable checkout into two isolated shops. Compare a partial refund of ₩17,000 with the expected ₩20,000.
 
