@@ -13,7 +13,7 @@ node --test
 node server.mjs
 ~~~
 
-Open http://127.0.0.1:18784/ and select **Order A**. Try two units. Switch to **Order B** to see why always refunding delivery would introduce another error. With **Order C**, return one, then two to cross the free-delivery threshold. Drag the case selector to replay previous partial returns. **View investigation** opens the decision trail. **Save proposal** records a review locally. A reload resumes the current review for up to 15 minutes.
+Open http://127.0.0.1:18784/ and select **Order A**. Try two units. Switch to **Order B** to see why always refunding delivery would introduce another error. With **Order C**, return one, then two to cross the free-delivery threshold. Drag the case selector to replay previous partial returns. **View report** opens the decision trail. **Save proposal** records a review locally. A reload resumes the current review for up to 15 minutes.
 
 Run `node smoke.mjs` in another terminal to exercise all 37 inputs and decision recovery against the local server. It writes synthetic history. Run `node server.mjs --studio` for an independent, in-memory instance on port 18785.
 
@@ -37,3 +37,6 @@ The counts cover every valid (prior returns, new returns) combination for three 
 4. **Morning review** — [server.mjs](server.mjs) checks the stored evidence at startup. Each interaction compares a new calculation with a captured pair. In Sprite mode intake, recovery and save also check the live source through the connector. Offline mode is explicitly labeled. The interactive page does not run new forks on every click.
 
 This is a bounded rule-search agent for one checkout. No general-purpose code agent, overnight scheduler or external write access. The in-house ML and QE engines are excluded. [Original design](docs/BLUEPRINT.md) and [acceptance plan](docs/EVALUATION.md) describe the initial intent. The run guide records delivered scope and deviations.
+
+
+The Midnight Heist interface uses [Anton](OFL.txt) under the SIL Open Font License and an AI-generated illustration of the two shops. Receipt values, stamps and the replay strip are rendered from the checked comparison. **Trace the fee** opens the interactive order controls.

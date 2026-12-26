@@ -12,7 +12,10 @@ const host=remote?process.env.TWIN_HOST:'127.0.0.1:'+port
 if(!host)throw Error('Set TWIN_HOST')
 const origin=(remote?'https://':'http://')+host
 const db=openTwin({file:studio?':memory:':undefined})
-const assets={'/':['index.html','text/html'],'/style.css':['style.css','text/css'],'/night.svg':['night.svg','image/svg+xml'],'/app.mjs':['app.mjs','text/javascript']}
+const assets={
+ '/shops.png':['shops.png','image/png'],
+ '/Anton-Regular.ttf':['Anton-Regular.ttf','font/ttf'],
+ '/':['index.html','text/html'],'/style.css':['style.css','text/css'],'/night.svg':['night.svg','image/svg+xml'],'/app.mjs':['app.mjs','text/javascript']}
 setInterval(db.sweep,30000).unref()
 async function refresh(){
  if(!remote)return diagnose(raw.source.report,raw.source.shop)

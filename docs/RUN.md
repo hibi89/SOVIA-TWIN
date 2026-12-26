@@ -24,7 +24,7 @@ Cloud runs consume Fly resources. Use your own authorized organization, check re
 ~~~sh
 flyctl sprites create -o "$TWIN_ORG" sovia-twin-morning --skip-console --idle-timeout 30s --max-cpus 1 --max-ram-gb 1
 flyctl sprites spend-limit set -o "$TWIN_ORG" sovia-twin-morning 0.30
-flyctl sprites file push -o "$TWIN_ORG" -s sovia-twin-morning agent.mjs twin.mjs shop.json receipt.json evidence.mjs app.mjs server.mjs index.html style.css night.svg smoke.mjs /home/sprite/
+flyctl sprites file push -o "$TWIN_ORG" -s sovia-twin-morning agent.mjs twin.mjs shop.json receipt.json evidence.mjs app.mjs server.mjs index.html style.css shops.png Anton-Regular.ttf OFL.txt night.svg smoke.mjs /home/sprite/
 node night-shift.mjs --run
 ~~~
 
