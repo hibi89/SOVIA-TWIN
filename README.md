@@ -1,5 +1,7 @@
 # TWIN · While you slept
 
+[Watch the 54-second demo](https://youtu.be/k8YSueAgh94) · [Hack-mas entry details](docs/ENTRY.md) · [한국어 인계](docs/KO.md#submission)
+
 **A customer returned a ₩20,000 item. Why did the store offer only ₩17,000?**
 
 TWIN is a personal refund investigator for a solo shop owner. It reads one synthetic report through a Fly Sprites connector, reproduces it, searches a small set of shipping rules and tests a change on copies of the checkout. The owner can try the same return in both versions before deciding whether to keep the proposal. It cannot pay, deploy, merge or contact anyone.
